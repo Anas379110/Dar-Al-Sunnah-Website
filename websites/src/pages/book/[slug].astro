@@ -18,7 +18,7 @@ const ready = book ? isValidForPublish(book) : false;
       <p class="text-sm opacity-70">
         {book?.hasMadhhabDispute && !book?.madhhabNote
           ? 'يحتوي مسائل خلافية بين المذاهب — بانتظار نسب المذهب لكل قول قبل النشر.'
-          : 'الملخص قيد المراجعة البشرية قبل النشر.'}
+          : 'الملخص قيد المراجعة قبل النشر.'}
       </p>
     </div>
   ) : (
@@ -42,10 +42,12 @@ const ready = book ? isValidForPublish(book) : false;
         حالة المحتوى: {book.licenseStatus === 'فهرس_فقط' ? 'فهرس فقط' : 'ملخص فقط'} — لا نص كامل متاح على هذا الموقع.
       </p>
 
+      <p class="text-xs opacity-60 mb-4">{book.reviewedBy}</p>
+
       <div class="text-sm text-neutral-600">
         <strong>المصادر:</strong>
         <ul class="list-disc list-inside">
-          {book.sources.map((s) => <li>{s}</li>)}
+          {book.sources.map((s) => <li><a href={s} class="underline" rel="noopener">{s}</a></li>)}
         </ul>
       </div>
     </article>

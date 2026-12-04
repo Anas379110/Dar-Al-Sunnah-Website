@@ -5,8 +5,8 @@ import type { Book } from '../data/types';
 function makeBook(overrides: Partial<Book>): Book {
   return {
     slug: 'test-book',
-    title: 'كتاب تجريبي',
-    author: 'مؤلف تجريبي',
+    title: 'كتاب اختبار',
+    author: 'مؤلف اختبار',
     section: 'حديث',
     summary: 'ملخص',
     hasMadhhabDispute: false,
@@ -66,9 +66,19 @@ describe('filterBySection', () => {
 });
 
 describe('searchBooks — يبحث ضمن الكتب الصالحة للنشر فقط', () => {
-  it('لا يُرجع نتائج من الكتب النموذجية غير المُراجَعة (بيانات books.ts الحالية)', () => {
-    // كل الكتب النموذجية بـ books.ts حاليًا reviewedBy فارغ عمدًا (لا مراجعة وهمية)
-    expect(searchBooks('رياض')).toHaveLength(0);
+  it('يجد كتاباً منشوراً بعنوانه', () => {
+    expect(searchBooks('رياض').length).toBe(1);
+  });
+  it('كل كتاب منشور له مصدر ويكيبيديا ومراجعة آلية معلنة', () => {
+    for (const b of getPublishableBooks()) {
+      expect(b.sources.some((u) => u.startsWith('https://en.wikipedia.org/wiki/'))).toBe(true);
+      expect(b.aiGenerated).toBe(true);
+    }
+  });
+  it('كل كتاب فيه خلاف مذهبي يحمل ملاحظة نسب المذهب', () => {
+    for (const b of getPublishableBooks()) {
+      if (b.hasMadhhabDispute) expect(b.madhhabNote?.trim()).toBeTruthy();
+    }
   });
 });
 
